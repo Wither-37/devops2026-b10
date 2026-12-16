@@ -13,7 +13,7 @@ BASE_DIGEST = 'sha256:70729b46c69b4f1e97c4822c1af3df53a1476cf5ddc6c087c0c10bc3a5
 
 def make_candidate(broken, *, debian_default=False):
     first, rest = broken.split('\n', 1)
-    if first != 'FROM ' + BASE_IMAGE:
+    if first not in ('FROM ' + BASE_IMAGE, 'FROM python:3.13-slim'):
         raise ValueError('Unexpected A10 base image')
     mirror = "" if debian_default else (
         "sed -i 's|http://deb.debian.org|https://mirrors.aliyun.com|g' "

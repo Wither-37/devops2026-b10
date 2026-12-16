@@ -80,11 +80,13 @@ jobs:
           set -euo pipefail
           git config --local user.name 241250085
           git config --local user.email ci@example.invalid
-          docker build --progress=plain \
+          docker build --progress=plain --build-arg USE_COURSE_MIRRORS=0 \
             --build-arg BASE_IMAGE=python:3.13-slim@sha256:f82c96458eedc847b233e582eb31336f4954b39cae020b6dcf5b3ed0e5cbcd74 \
             --build-arg DOCKER_CLI_IMAGE=docker:28.5.1-cli@sha256:9190b0613792e658a7783cf14b2d5ace5941bb68ede7276922ea36ee457d76ad \
             -f labs/e11e12/environment/services/buildchecker/Dockerfile \
             -t course-e11e12:241250085 labs/e11e12/environment
+          # Use the same registry for the baseline and candidate. The pinned digest is unchanged.
+          sed -i 's|^FROM docker.m.daocloud.io/library/python:3.13-slim$|FROM python:3.13-slim|' labs/e11e12/a10-e3/Dockerfile.broken
           python3 run_e11e12.py prepare
           docker run --rm --network none \
             --user "$(id -u):$(id -g)" -e HOME=/tmp \
