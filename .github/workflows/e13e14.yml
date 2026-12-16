@@ -90,7 +90,7 @@ jobs:
             --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -e PYTHONPATH=/course/labs/e11e12:/course/labs/e8e10:/course/labs/e11e12/vendor:/app \
             -v "$PWD:/course" -w /course course-e11e12:241250085 \
-            python3 labs/e11e12/prepare_a10.py
+            python3 labs/e11e12/prepare_a10.py --debian-default
       - name: Start four services and run E2E fixture
         run: |
           set -euo pipefail
