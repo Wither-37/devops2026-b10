@@ -17,14 +17,55 @@ jobs:
       - name: Python and interface contracts
         run: |
           set -euo pipefail
-          python3 -m py_compile labs/e11e12/pipeline.py labs/e13e14/*.py
+          python3 -m py_compile labs/e11e12/pipeline.py labs/e13e14/*.py \
+            labs/microservice/app/service.py labs/microservice/scripts/*.py
           python3 -m unittest discover -s labs/e11e12 -p 'test_*.py' -v
           python3 -m unittest discover -s labs/e13e14/tests -p 'test_*.py' -v
       - name: Compose and source scan
         run: |
           set -euo pipefail
           E14_ROOT="$PWD" E14_IMAGE=course-e11e12:241250085 docker compose -f labs/e13e14/compose.yaml config --quiet
+          GRAFANA_ADMIN_PASSWORD=ci-only docker compose -f labs/microservice/compose.yaml config --quiet
           python3 scripts/secret_scan.py . --history
+
+  microservice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: labs/microservice
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Start monitored services and run resilience cases
+        run: |
+          set -euo pipefail
+          python3 scripts/lab.py init
+          docker compose up -d --wait --wait-timeout 90
+          python3 scripts/lab.py target 1
+          python3 scripts/lab.py run normal
+          docker compose stop worker
+          python3 scripts/lab.py target 0
+          python3 scripts/lab.py run down
+          docker compose start worker
+          python3 scripts/lab.py target 1
+          python3 scripts/lab.py run recovered
+          python3 scripts/lab.py run timeout
+          docker compose ps > work/compose-final.txt
+          docker compose logs --no-color --timestamps api worker > work/services.log
+      - name: Stop only this Compose project
+        if: always()
+        run: docker compose down
+      - name: Preserve microservice evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: microservice-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: labs/microservice/work/
+          if-no-files-found: warn
+          retention-days: 14
 
   four-services:
     runs-on: ubuntu-24.04
@@ -54,7 +95,10 @@ jobs:
         run: |
           set -euo pipefail
           export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:241250085
-          docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
+          export E14_USER="$(id -u):$(id -g)" COMPOSE_PROJECT_NAME=e14-ci
+          export GRAFANA_ADMIN_PASSWORD="$(openssl rand -hex 24)"
+          mkdir -p work/e14-jobs
+          docker compose -f labs/e13e14/compose.yaml -f labs/e13e14/monitoring.yaml -p e14-ci up -d --wait
           python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14-sample
           python3 -c "import json; from pathlib import Path; p=Path('data/real-request.json'); r=json.loads(p.read_text()); r['build_timeout']=0.01; Path('work/ci-e14-timeout-request.json').write_text(json.dumps(r,indent=2)+'\\n')"
           set +e
@@ -62,15 +106,15 @@ jobs:
           timeout_exit=$?
           set -e
           test "$timeout_exit" -ne 0
-          python3 -c "import json; from pathlib import Path; r=json.loads(Path('work/ci-e14-a10-timeout/result.json').read_text()); assert r['status']=='FAILED'"
-          python3 labs/e13e14/orchestrate.py --request data/real-request.json --out work/ci-e14-a10-recovery
-          python3 labs/e13e14/scan_runtime_logs.py work/ci-e14-sample work/ci-e14-a10-timeout work/ci-e14-a10-recovery
+          python3 -c "import json; from pathlib import Path; r=json.loads(Path('work/ci-e14-a10-timeout/result.json').read_text()); assert r['status']=='FAILED' and 'TIMED_OUT' in r['error'], r.get('error')"
+          python3 labs/e13e14/resilience.py
+          python3 labs/e13e14/scan_runtime_logs.py work/ci-e14-sample work/ci-e14-a10-timeout work/e14-jobs work/observed-*
           docker compose -f labs/e13e14/compose.yaml -p e14-ci logs --no-color > work/ci-e14-services.log
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e14-services.log
       - name: Stop only this Compose project
         if: always()
         run: |
-          E14_ROOT="$PWD" E14_IMAGE=course-e11e12:241250085 docker compose -f labs/e13e14/compose.yaml -p e14-ci down
+          E14_ROOT="$PWD" E14_IMAGE=course-e11e12:241250085 docker compose -f labs/e13e14/compose.yaml -p e14-ci down --remove-orphans
       - name: Preserve evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2

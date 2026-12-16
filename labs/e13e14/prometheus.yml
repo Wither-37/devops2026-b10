@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 4s
+  scrape_timeout: 2s
+scrape_configs:
+  - job_name: e14
+    static_configs:
+      - targets: ['api:8080', 'draft:8080', 'buildchecker:8080', 'echecker:8080', 'mdfixer:8080']

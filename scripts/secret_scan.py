@@ -41,13 +41,19 @@ def scan_text(text, where):
 
 
 def git(root, *args):
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
+    return subprocess.run(
+        ["git", "-C", str(root), *args],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
 
 
 def files(root):
-    p = git(root, "ls-files")
+    p = git(root, "ls-files", "-z")
     if p.returncode == 0:
-        return [root / f for f in p.stdout.splitlines()], True
+        return [root / f for f in p.stdout.split("\0") if f], True
     out = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
@@ -84,12 +90,13 @@ def main():
         hits.append(".env 权限过宽：执行 chmod 600 .env")
 
     if args.history and in_git:
-        log = git(root, "log", args.rev, "-p", "--no-color").stdout
-        hits += scan_text(log, "git-history")
+        log = git(root, "log", args.rev, "-p", "--no-color")
+        log.check_returncode()
+        hits += scan_text(log.stdout, "git-history")
     if args.image:
         for cmd, where in ((["docker", "history", "--no-trunc", "--format", "{{.CreatedBy}}", args.image], "image-history"),
                            (["docker", "image", "inspect", "--format", "{{range .Config.Env}}{{println .}}{{end}}", args.image], "image-env")):
-            p = subprocess.run(cmd, capture_output=True, text=True)
+            p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
             if p.returncode != 0:
                 print(f"无法检查镜像 {args.image}：{p.stderr.strip()}", file=sys.stderr)
                 sys.exit(2)

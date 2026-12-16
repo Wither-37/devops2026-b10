@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+import os
+import socket
+import time
 import re
 import subprocess
 import sys
@@ -59,24 +62,45 @@ def snapshot(repo, revision, target, logs, profile):
     return head
 
 
+class DownstreamFailure(Exception):
+    def __init__(self, role, attempt, code, cause):
+        super().__init__(str(cause))
+        self.role, self.attempt, self.code = role, attempt, code
+
+
 def call(role, payload, evidence):
-    req = urllib.request.Request(f'http://127.0.0.1:{PORTS[role]}/v1/run',
+    address = f'{role}:8080' if os.getenv('E14_NETWORK') == 'compose' else f'127.0.0.1:{PORTS[role]}'
+    req = urllib.request.Request(f'http://{address}/v1/run',
                                  data=json.dumps(payload).encode(),
                                  headers={'Content-Type': 'application/json'})
-    try:
-        with urllib.request.urlopen(req, timeout=720) as resp:
-            data = json.load(resp)
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode(errors='replace')
-        save(evidence, {'role': role, 'http': exc.code, 'error': body})
-        raise ValueError(f'{role} HTTP {exc.code}: {body}') from exc
+    for attempt in range(1,4):
+        event = dict(role=role, job_id=payload['job_id'], trace_id=payload['trace_id'], attempt=attempt)
+        print(json.dumps(dict(event='service_call', **event)), flush=True)
+        try:
+            with urllib.request.urlopen(req, timeout=720) as resp:
+                data = json.load(resp)
+            break
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode(errors='replace')
+            save(evidence, {'role': role, 'http': exc.code, 'error': body})
+            raise ValueError(f'{role} HTTP {exc.code}: {body}') from exc
+        except (urllib.error.URLError, TimeoutError) as exc:
+            # Retry only failures before connection. Never replay a possibly running build.
+            reason = getattr(exc, 'reason', exc)
+            retry = isinstance(reason, (socket.gaierror, ConnectionRefusedError))
+            code = 'DOWNSTREAM_TIMEOUT' if isinstance(reason, TimeoutError) else 'DOWNSTREAM_UNAVAILABLE'
+            save(evidence, dict(error_code=code, **event))
+            print(json.dumps(dict(event='service_error', error_code=code, **event)), flush=True)
+            if not retry or attempt == 3:
+                raise DownstreamFailure(role, attempt, code, exc) from exc
+            time.sleep(0.5)
     save(evidence, data)
     if data['status'] != 'SUCCEEDED':
         raise ValueError(f'{role} did not succeed')
     return data
 
 
-def execute(request, out):
+def execute(request, out, job=None):
     if out.exists():
         raise ValueError('Use a new output directory')
     if not out.resolve().is_relative_to((ROOT / 'work').resolve()):
@@ -86,7 +110,7 @@ def execute(request, out):
     if not repo.resolve().is_relative_to((ROOT / 'data').resolve()) or not candidate.resolve().is_relative_to((ROOT / 'data').resolve()):
         raise ValueError('Input project and candidate must be in data/')
     out.mkdir(parents=True)
-    job = 'job-' + uuid.uuid4().hex
+    job = job or 'job-' + uuid.uuid4().hex
     trace = 'trace-' + uuid.uuid4().hex
     result = {'schema_version': 'e14-compose-1', 'job_id': job, 'trace_id': trace,
               'status': 'RUNNING', 'stages': []}
@@ -141,6 +165,9 @@ def execute(request, out):
             raise ValueError(f'Recheck has {len(missing)} missing dependencies')
         stage('recheck', target_sha, {'result': final, 'remaining_missing': 0})
         result['status'] = 'SUCCEEDED'
+    except DownstreamFailure as exc:
+        result.update(status='TIMED_OUT' if exc.code == 'DOWNSTREAM_TIMEOUT' else 'FAILED',
+                      stage=exc.role, attempts=exc.attempt, error={'code':exc.code, 'message':str(exc)})
     except Exception as exc:
         result.update(status='FAILED', error=str(exc))
     result['artifacts'] = [{'uri': path.relative_to(out).as_posix(), 'sha256': digest(path),

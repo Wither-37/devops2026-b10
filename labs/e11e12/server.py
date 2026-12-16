@@ -6,12 +6,16 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
 from pathlib import Path
 import threading
+import time
 import uuid
 from urllib.parse import unquote
 from pipeline import ROOT,execute,save
 
 class Store:
-    def __init__(self, root):
+    def __init__(self, root, executor=execute):
+        self.executor=executor
+        self.totals=dict.fromkeys(('SUCCEEDED','FAILED','TIMED_OUT'),0)
+        self.seconds=0.0
         self.root=root;root.mkdir(parents=True,exist_ok=True)
         self.lock=threading.Lock();self.pool=ThreadPoolExecutor(max_workers=1)
         self.jobs={};self.keys={}
@@ -43,15 +47,32 @@ class Store:
             self.pool.submit(self.work,jid,request)
             return dict(state)
     def work(self,jid,request):
+        started=time.monotonic()
         state=self.jobs[jid]
         with self.lock:state['status']='RUNNING';save(self.root/jid/'state.json',state)
-        try:r=execute(request,self.root/jid/'evidence',jid)
+        try:r=self.executor(request,self.root/jid/'evidence',jid)
         except Exception as ex:r={'status':'FAILED','error':{'code':'WORKER_FAILED','message':str(ex)}}
         with self.lock:
-            state.update({k:r[k] for k in ('status','trace_id','error') if k in r});save(self.root/jid/'state.json',state)
+            elapsed=time.monotonic()-started
+            self.seconds+=elapsed
+            self.totals[r['status']]+=1
+            state.update({k:r[k] for k in ('status','trace_id','error','stage','attempts') if k in r})
+            state['duration_ms']=round(elapsed*1000)
+            save(self.root/jid/'state.json',state)
+            print(json.dumps(dict(event='job_finished',service='api',**{k:v for k,v in state.items()
+                if k in ('job_id','trace_id','status','stage','attempts','duration_ms','error')})),flush=True)
 
-def serve(host='127.0.0.1',port=8080):
-    store=Store(ROOT/'work/api-jobs')
+    def metrics(self):
+        with self.lock:
+            lines=['# TYPE lab_jobs_total counter']
+            lines += [f'lab_jobs_total{{status="{k}"}} {v}' for k,v in self.totals.items()]
+            lines += ['# TYPE lab_job_duration_seconds summary',
+                      f'lab_job_duration_seconds_sum {self.seconds:.6f}',
+                      f'lab_job_duration_seconds_count {sum(self.totals.values())}']
+            return ('\n'.join(lines)+'\n').encode()
+
+def serve(host='127.0.0.1',port=8080,*,executor=execute,root=ROOT/'work/api-jobs'):
+    store=Store(root,executor)
     class Handler(BaseHTTPRequestHandler):
         def reply(self,code,obj):
             data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(data)
@@ -63,6 +84,11 @@ def serve(host='127.0.0.1',port=8080):
                 body=json.loads(self.rfile.read(size));state=store.submit(body['input'],body['idempotency_key']);self.reply(202,state)
             except (ValueError,KeyError,TypeError) as ex:self.reply(409 if str(ex)=='IDEMPOTENCY_CONFLICT' else 400,{'error':str(ex)})
         def do_GET(self):
+            if self.path=='/metrics':
+                self.send_response(200)
+                self.send_header('Content-Type','text/plain; version=0.0.4; charset=utf-8')
+                self.end_headers()
+                return self.wfile.write(store.metrics())
             if self.path=='/health':return self.reply(200,{'status':'ok','schema_version':'e11e12-1'})
             parts=self.path.split('?')[0].strip('/').split('/')
             if len(parts)<3 or parts[:2]!=['v1','jobs'] or parts[2] not in store.jobs:return self.reply(404,{'error':'NOT_FOUND'})
