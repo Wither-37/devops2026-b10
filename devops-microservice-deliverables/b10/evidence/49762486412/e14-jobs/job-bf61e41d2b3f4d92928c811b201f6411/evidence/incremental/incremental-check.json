@@ -1,0 +1,71 @@
+{
+  "schema_version": "e11e12-1",
+  "kind": "incremental-check",
+  "status": "SUCCEEDED",
+  "commit": "ab7f38f676d8d63f5c8ce7d51b0bd53cf64cd2cb",
+  "job_id": "job-bf61e41d2b3f4d92928c811b201f6411",
+  "trace_id": "trace-9a44e849e9804272b033f82e817ce308",
+  "data": {
+    "schema_version": "e8e10-1",
+    "profile": "GCC_LOCAL_HEADERS_EXPLICIT_MAKE",
+    "commit": "ab7f38f676d8d63f5c8ce7d51b0bd53cf64cd2cb",
+    "key": {
+      "directives": {
+        "config.h": [
+          "#define BASE 10"
+        ],
+        "feature.h": [
+          "#define FEATURE 2"
+        ],
+        "main.c": [
+          "#include <stdio.h>",
+          "#include \"config.h\"",
+          "#include \"feature.h\"",
+          "#ifndef MODE",
+          "#define MODE 0",
+          "#endif"
+        ]
+      },
+      "recipes": [
+        "\t$(CC) main.o -o app",
+        "\t$(CC) $(CFLAGS) -c main.c -o main.o",
+        "\trm -f main.o app"
+      ],
+      "flags": "-O0",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+    },
+    "actual": {
+      "main.o": [
+        "config.h",
+        "feature.h",
+        "main.c"
+      ]
+    },
+    "declared": {
+      "main.o": [
+        "config.h",
+        "main.c"
+      ]
+    },
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "feature.h"
+      }
+    ],
+    "added": [
+      [
+        "MISSING",
+        "main.o",
+        "feature.h"
+      ]
+    ],
+    "resolved": [],
+    "refreshed": [
+      "main.o"
+    ],
+    "reused": [],
+    "elapsed_s": 0.006955319999974563
+  }
+}

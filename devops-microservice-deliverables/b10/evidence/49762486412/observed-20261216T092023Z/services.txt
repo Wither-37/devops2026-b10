@@ -1,0 +1,16 @@
+NAME                    IMAGE                     COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+e14-ci-api-1            course-e11e12:241250085   "python3 -u labs/e13…"   api            25 seconds ago   Up 18 seconds (healthy)   127.0.0.1:18085->8080/tcp
+e14-ci-buildchecker-1   course-e11e12:241250085   "python3 labs/e13e14…"   buildchecker   30 seconds ago   Up 24 seconds (healthy)   127.0.0.1:18081->8080/tcp
+e14-ci-draft-1          course-e11e12:241250085   "python3 labs/e13e14…"   draft          30 seconds ago   Up 24 seconds (healthy)   127.0.0.1:18083->8080/tcp
+e14-ci-echecker-1       course-e11e12:241250085   "python3 labs/e13e14…"   echecker       30 seconds ago   Up 24 seconds (healthy)   127.0.0.1:18082->8080/tcp
+e14-ci-grafana-1        grafana/grafana:13.3.0    "/run.sh"                grafana        30 seconds ago   Up 24 seconds             127.0.0.1:13001->3000/tcp
+e14-ci-mdfixer-1        course-e11e12:241250085   "python3 labs/e13e14…"   mdfixer        30 seconds ago   Up 24 seconds (healthy)   127.0.0.1:18084->8080/tcp
+e14-ci-prometheus-1     prom/prometheus:v3.5.1    "/bin/prometheus --c…"   prometheus     30 seconds ago   Up 24 seconds             127.0.0.1:19091->9090/tcp
+CONTAINER               REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+e14-ci-api-1            course-e11e12       241250085           linux/amd64         026d0a696856        563MB               44 seconds ago
+e14-ci-buildchecker-1   course-e11e12       241250085           linux/amd64         026d0a696856        563MB               44 seconds ago
+e14-ci-draft-1          course-e11e12       241250085           linux/amd64         026d0a696856        563MB               44 seconds ago
+e14-ci-echecker-1       course-e11e12       241250085           linux/amd64         026d0a696856        563MB               44 seconds ago
+e14-ci-grafana-1        grafana/grafana     13.3.0              linux/amd64         6afa1ab7f6e6        1.46GB              292 years ago
+e14-ci-mdfixer-1        course-e11e12       241250085           linux/amd64         026d0a696856        563MB               44 seconds ago
+e14-ci-prometheus-1     prom/prometheus     v3.5.1              linux/amd64         dea9f5084d1c        312MB               292 years ago

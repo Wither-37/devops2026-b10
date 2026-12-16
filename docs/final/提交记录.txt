@@ -1,0 +1,49 @@
+eda0067bf431d6109e91f6c19fdcfee2722fee94 2026-12-16 fix(ci): fetch pinned images and dependencies directly on GitHub runners
+e034fe3688bfb03e9433a01cbf5a01ea31a92dba 2026-12-16 fix(ci): use the base image Debian sources for A10 builds on GitHub
+0f8d9d44a06fad7cce5cdf604f11829723fafc4e 2026-12-16 feat(e14): monitor real A10 jobs and verify DRAFT outage and recovery
+c3164ee8bafbb26e2994a8d40fef3e53702d2718 2026-12-09 fix(e14): trust mounted project for scoped git commands
+b9d356dadf722d7a00e82f7dfa1203244f9f25e2 2026-12-07 feat(e13-e14): E13 cross-test matrix and E14 four-service orchestration
+5d4cf3a9d9f61c7f555388abdb142b045846d11f 2026-12-03 feat(e11-e12): add B-track autonomous tests and record real integration results
+2c72cdad81d3f9b69c0b59e6ba11280931729995 2026-12-03 feat(e11-e12): integrate E11 track and E12 artifact workflow
+f874fcf112a024d06e8fdb8a3a48b09c195fbd0c 2026-12-03 docs(e8-e10): record GitHub Actions run 47060558410 (success)
+7c951e0250d44352e9a57c615a738c3749896663 2026-12-03 docs(e8-e10): scope report to E10 only for student 241250085
+d8b0ce5449334a750bb3240ddfbac58aeadab5fa 2026-12-03 docs(e8-e10): fill in personal commit SHA in student 241250085 report
+b35a528f82415e066dab7d3ca2fa29d654849af3 2026-12-03 feat(e8-e10): record validate rejection reasons and add E10-B student tests
+e96b79b13cdd69e453fb48413bc266523cecfdf5 2026-11-16 E8-E10: add incremental checking and repair teaching labs
+0b74d7b3e9f4bf3d7d61540e9391b0445c9a27e7 2026-11-13 ci: add GitHub Actions pipeline (unit tests + secret scan)
+b3d8e6c0078db1ff1f6e1969002a92048570521d 2026-11-13 docs(cicd): add MR links and the remaining C06 owner steps
+e870c7d5240b06e07611b1c6f233657194b2392e 2026-11-13 docs(cicd): record C05 pipeline runs, C06 protection state and evidence
+4aad959a6650bd37576f3459268024736569f5d7 2026-11-13 ci(b10): scope the history scan to the branch and document the false positives
+dca9a3f3e1373cbfd28390d572b7a1d2efe4a778 2026-11-13 ci(b10): install git for the secret-scan job
+ab219ee56ff3cff1b8592158dd92d15452c1f1c3 2026-11-13 ci(b10): add GitLab pipeline with unit tests and secret scan
+234fe8659d55f90b3e2a6eeb981208799d11a832 2026-11-13 docs: remove the AI-assistance notes from the E5-E7 notes
+a6d6942eb53655d4121a60bd3ad70b4b6a3589a5 2026-11-13 docs(e7): spell out the B10 contribution table in the E7 delivery note
+c319d7800422c063c6607512f19ae7f565764476 2026-11-13 docs(e7): record B10 gate evidence from the cloud run
+d5cd057faf0159937d6df2122a7d35e69a30caa9 2026-11-13 feat(e7): add DRAFT verification gate with five injected fault scenarios
+f37c3d204e5b68c582ae6b916ca138b25ea4c640 2026-11-04 docs(e6): record B10 autobuild evidence from the cloud run
+3823036543be05a8b0f253f72c7256daa4ebd2da 2026-11-04 feat(e6): add DRAFT autobuild with two-round build and same-image verification
+c8b48e7b8a88312435fe6449d96f2f3f4a03eb8b 2026-11-04 docs(e5): credit B10 member for candidate records and hash fix
+1aa7e6db8bc3caa61f9204e0ce00894c0512d5cf 2026-11-04 docs(e5): add DRAFT candidates, selection record and LF-stable hashes
+d493d2e378501efb62a394428f930d56654073de 2026-11-03 docs(e5): record B10 reproduction evidence
+943b62ff1b44c003269e1dfaace5c0e764120b6f 2026-11-03 feat(e5): reproduce B10 DRAFT failure and prepare prompts
+f396311f81d5bc04397f62059867eae52646e0bd 2026-10-21 docs(e4): record B10 member 241250079 reproducible rerun
+a690282ce49736ff90eda8ba7d5052496da3754d 2026-10-20 feat(e4): add B10 reproducible DRAFT environment
+050aaa285c2e28f10d7da8e0fb0b7e9aaa7f894e 2026-10-11 feat(e3): add B10 DRAFT and MDFixer baselines
+7e4003fb29cbb8ba28348dd4899a0d8e113f9c59 2026-10-10 修改部分文档表述
+560857409398016ec8d3c7a0719ce437943ff823 2026-10-10 A10 task finish basically
+f065b07c0152760bb86e11a471f881f9e0cb4a6c 2026-09-22 Merge branch 'e2/a10-lujunda-validation' into 'main'
+db8f6e5d559189db413a57707687ae5c66e63078 2026-09-22 Merge branch 'main' into 'e2/a10-lujunda-validation'
+9eb1a49b4e946d82e33103dabb27e727dbae8cd9 2026-09-22 Merge branch 'e2/b10-hanxiao-review' into 'main'
+b104fe908bdb36259a833002709f1b3e1f44738f 2026-09-22 docs(e2): backfill 韩笑 commit SHA in contribution and ADR records
+fac40253bd2d96aac1b8665b923b7bdf9db46b0e 2026-09-22 docs(e2): register A10 integration evidence for lujunda
+761346cfc20be4801b24f5d7639feccfb22b5219 2026-09-22 docs(e2): record 韩笑 B10 review, ADR sign-off and validation recheck
+2ba9b3e25a4dfb11820d15ac8971bef9661e2298 2026-09-22 docs(e2): integrate A10 work plan, LF artifact attributes and align reviews with A10 assignments
+e697b8b00faa1d3883614eb6366f14ab86b5c36e 2026-09-22 docs(e2): record A10 E2-07 recheck contribution and AI usage entry
+7e7762c16978f4f5e3ff9c614075bde41a393885 2026-09-22 docs(e2): add A10 validation recheck, contract reviews and E3 candidate research
+8ca6bed4d6a6fef1ddbfce3c34b456618973226d 2026-09-22 Merge branch 'codex/zengyy-e2-supplement' into 'main'
+4f838a89983ed04893f79f0ae2166d3be10ad1ce 2026-09-22 chore(e2): clean fixture whitespace and refresh patch checksum
+70faa05c013e5b09885252bdbc7327e8ab7183da 2026-09-22 docs(e2): record 曾杨洋 contributions and verified commit evidence
+23ca0bb61c10cf1e42b40159d9fb7c12894c4078 2026-09-22 feat(e2): complete demo responses and verifiable artifact handoffs
+22db782c64626c2905ead964ed33c6602db6f829 2026-09-21 docs(e2): switch collaboration to self-assigned backlog
+876f58067254d3c1ada14184abaf074e0b1a7b6c 2026-09-21 docs(e2): remove member role labels
+c54e26bda6d39953663789a2ca0466b1795a4eb1 2026-09-21 docs(e2): add A10-B10 interface contract draft

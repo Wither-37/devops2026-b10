@@ -1,0 +1,64 @@
+{
+  "name": "recheck",
+  "commit": "ab7f38f676d8d63f5c8ce7d51b0bd53cf64cd2cb",
+  "job_id": "job-024353e20a0e4b50b820715f32cb2090",
+  "trace_id": "trace-109f4eaa3631441ea1792a90f240784f",
+  "status": "SUCCEEDED",
+  "data": {
+    "result": {
+      "status": "SUCCEEDED",
+      "result": {
+        "status": "SUCCEEDED",
+        "detector": "BUILDCHECKER_TEACHING",
+        "detector_version": "0.2.0-teaching",
+        "trace_id": "e6-c7b0de2cb8e443a69c8a816b6a0d9bcb",
+        "findings": [],
+        "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+        "build_command": [
+          "make",
+          "app"
+        ],
+        "clean_command": [
+          "make",
+          "clean"
+        ],
+        "input_sha256": {
+          ".gitignore": "5ddd99fb8a2cda16c352479615b24bcd94b4f1c9940f1bb55321cfc89def2197",
+          "Makefile": "e4b87759e8991b01e6c0510c82c823d986e8475154a15feeb843abcaf81c18ba",
+          "config.h": "7c6cf8b86288fda770dffa103a6f8a050f3d92e9db410bf4b1a18728f0870e73",
+          "feature.h": "d152792215e983e4cfefcfbc34dabe4208fbd0ba389c6118993d9a2abfe89630",
+          "main.c": "8c53f5c4d575167beba0b4a122f8c2e134d31c014a1b7ecc9f6c6c8c774039ce"
+        },
+        "clean_exit_code": 0,
+        "trace_command": [
+          "strace",
+          "-ff",
+          "-s",
+          "4096",
+          "-o",
+          "/course/work/e14-a10-01/final-full/trace/t",
+          "-e",
+          "trace=%file,%process",
+          "make",
+          "-p",
+          "app"
+        ],
+        "build_exit_code": 0,
+        "observed_targets": [
+          "app",
+          "main.o"
+        ],
+        "artifacts": {
+          "actual_graph": "actual-graph.json",
+          "declared_graph": "declared-graph.json",
+          "processes": "processes.json",
+          "make_database": "make-db.txt",
+          "trace_directory": "trace"
+        },
+        "elapsed_ms": 186
+      },
+      "artifact": "/course/work/e14-a10-01/final-full/findings.json"
+    },
+    "remaining_missing": 0
+  }
+}

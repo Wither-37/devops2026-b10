@@ -8,3 +8,11 @@ devops-e7-deliverables/** text eol=lf
 
 devops-e6-deliverables/b10/evidence/** -text
 devops-e7-deliverables/b10/evidence/** -text
+devops-e13e14-deliverables/b10/evidence/** -text
+devops-microservice-deliverables/b10/evidence/** -text
+devops-e13e14-deliverables/b10/evidence/**/*.patch -whitespace
+devops-microservice-deliverables/b10/evidence/**/*.patch -whitespace
+devops-microservice-deliverables/b10/evidence/**/*.log -whitespace
+devops-microservice-deliverables/b10/evidence/**/compose-final.txt -whitespace
+docs/final/*.txt -text -whitespace
+.DS_Store export-ignore

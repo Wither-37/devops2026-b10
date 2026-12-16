@@ -1,4 +1,6 @@
-# DevOps Build Dependency Replication
+# DevOps 构建依赖自动诊断、修复与质量门禁
+
+本仓库保存 A10-B10 从接口契约、可重复构建、依赖错误检测到四服务集成、微服务可观测性与容错的课程项目成果。期末提交入口、完成范围与复现说明见 [`SUBMISSION.md`](SUBMISSION.md)，期末报告和汇报材料见 [`docs/final/`](docs/final/README.md)。
 
 ## E4 B10 DRAFT 可重复工程环境
 
@@ -72,7 +74,18 @@ python3 labs/e13e14/scan_runtime_logs.py work/e14-compose-sample-01
 docker compose -f labs/e13e14/compose.yaml -p e14-241250085 down
 ```
 
-固定样例只用于流程回归。E13 门禁还需要配对双方实际项目的 C1–C8 记录和教师隐藏测试摘要；这些通过后才能将 `v0.9-rc` 标记为已发布。
+固定样例只用于流程回归。B10 已在提交 `b9d356dadf722d7a00e82f7dfa1203244f9f25e2` 上完成 A10 实际项目的 C1–C8 复验和 E14 四服务编排；GitLab 流水线 [#364810](https://git.nju.edu.cn/devops2026/devops2026/-/pipelines/364810) 的 `unit-tests`、`e13e14-contracts`、`secret-scan` 均通过。GitHub Actions [运行 #48103115196](https://github.com/Wither-37/devops2026-e7-b10/actions/runs/48103115196) 又在提交 `c3164ee` 上完成契约检查和真实四服务 Docker E2E，两个作业均成功并生成证据包。当前仍需完成教师隐藏测试、正式 MR Review 与合并，之后才能创建 `v0.9-rc`。
+
+精选 E13–E14 证据归档在 [`devops-e13e14-deliverables/b10/`](devops-e13e14-deliverables/b10/README.md)。`work/` 仍作为本地完整原始证据目录，不直接提交。
+
+## 微服务可观测性与故障恢复
+
+[课程对照实验](labs/microservice/README.md) 使用 API 和 Worker 验证正常、停机、恢复及超时。[本组监控实验](labs/e13e14/README.md) 用异步 API 调用四个角色，使用 A10 项目核对补丁、复查、停机和恢复。两套配置都包含 Prometheus 和 Grafana。参见 [本组运行记录](devops-microservice-deliverables/b10/README.md)。
+
+提交 `eda0067` 对应的 [GitHub 第 5 次运行](https://github.com/Wither-37/devops2026-e7-b10/actions/runs/49762486412) 三个作业均成功。监控捕获了 DRAFT 停机和恢复，A10 新任务复查无缺失项。
+
+离线演示可运行 `python devops-e13e14-deliverables/b10/verify.py`，无需 Docker、Git 或网络。
+
 ## 第一次使用
 
 ```sh
@@ -117,4 +130,5 @@ make all
 - GitLab：https://git.nju.edu.cn/devops2026/devops2026
 - E2 接口契约与验证材料位于 [`devops-e2-deliverables/`](devops-e2-deliverables/README.md)。
 - E3 的 A10 与 B10 基线位于 [`devops-e3-deliverables/`](devops-e3-deliverables/README.md)。B10 已保存 DRAFT 和 MDFixer 的固定输入、预期结果与运行证据。
-- 根目录 [`SUBMISSION.md`](SUBMISSION.md) 保留 E2 提交总览；E4 的提交与验收材料将在本分支单独补充。
+- E2 阶段原始提交总览可在 [旧版 SUBMISSION.md](https://github.com/Wither-37/devops2026-e7-b10/blob/eda0067bf431d6109e91f6c19fdcfee2722fee94/SUBMISSION.md) 中查阅。
+- 根目录 [`SUBMISSION.md`](SUBMISSION.md) 汇总期末提交范围、验证结果和未闭合事项。

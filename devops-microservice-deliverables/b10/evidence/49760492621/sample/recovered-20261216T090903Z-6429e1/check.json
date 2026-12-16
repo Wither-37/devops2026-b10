@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "case": "recovered",
+  "status": "SUCCEEDED",
+  "job_id": "job-0e55c6b7e4f841868a2d3dfcbb334dc6",
+  "trace_id": "trace-8ecff149a26543c985d33985a6bd8618",
+  "attempts": 1,
+  "duration_ms": 2
+}

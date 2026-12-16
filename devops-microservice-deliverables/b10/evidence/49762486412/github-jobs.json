@@ -1,0 +1,218 @@
+[
+  {
+    "id": 153300604992,
+    "run_id": 49762486412,
+    "head_sha": "eda0067bf431d6109e91f6c19fdcfee2722fee94",
+    "html_url": "https://github.com/Wither-37/devops2026-e7-b10/actions/runs/49762486412/job/153300604992",
+    "name": "contracts",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-16T09:19:13Z",
+    "completed_at": "2026-12-16T09:19:20Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-16T09:19:14Z",
+        "completed_at": "2026-12-16T09:19:15Z"
+      },
+      {
+        "name": "Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-16T09:19:15Z",
+        "completed_at": "2026-12-16T09:19:16Z"
+      },
+      {
+        "name": "Python and interface contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-16T09:19:16Z",
+        "completed_at": "2026-12-16T09:19:17Z"
+      },
+      {
+        "name": "Compose and source scan",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T09:19:17Z",
+        "completed_at": "2026-12-16T09:19:18Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-16T09:19:18Z",
+        "completed_at": "2026-12-16T09:19:18Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-16T09:19:18Z",
+        "completed_at": "2026-12-16T09:19:18Z"
+      }
+    ],
+    "labels": [
+      "ubuntu-24.04"
+    ]
+  },
+  {
+    "id": 153300605551,
+    "run_id": 49762486412,
+    "head_sha": "eda0067bf431d6109e91f6c19fdcfee2722fee94",
+    "html_url": "https://github.com/Wither-37/devops2026-e7-b10/actions/runs/49762486412/job/153300605551",
+    "name": "four-services",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-16T09:19:13Z",
+    "completed_at": "2026-12-16T09:21:26Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-16T09:19:14Z",
+        "completed_at": "2026-12-16T09:19:16Z"
+      },
+      {
+        "name": "Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-16T09:19:16Z",
+        "completed_at": "2026-12-16T09:19:21Z"
+      },
+      {
+        "name": "Build pinned teaching image",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-16T09:19:21Z",
+        "completed_at": "2026-12-16T09:19:39Z"
+      },
+      {
+        "name": "Start four services and run E2E fixture",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T09:19:39Z",
+        "completed_at": "2026-12-16T09:21:03Z"
+      },
+      {
+        "name": "Stop only this Compose project",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-16T09:21:03Z",
+        "completed_at": "2026-12-16T09:21:24Z"
+      },
+      {
+        "name": "Preserve evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-16T09:21:24Z",
+        "completed_at": "2026-12-16T09:21:25Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-16T09:21:25Z",
+        "completed_at": "2026-12-16T09:21:25Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-16T09:21:25Z",
+        "completed_at": "2026-12-16T09:21:25Z"
+      }
+    ],
+    "labels": [
+      "ubuntu-24.04"
+    ]
+  },
+  {
+    "id": 153300605583,
+    "run_id": 49762486412,
+    "head_sha": "eda0067bf431d6109e91f6c19fdcfee2722fee94",
+    "html_url": "https://github.com/Wither-37/devops2026-e7-b10/actions/runs/49762486412/job/153300605583",
+    "name": "microservice",
+    "status": "completed",
+    "conclusion": "success",
+    "started_at": "2026-12-16T09:19:14Z",
+    "completed_at": "2026-12-16T09:20:03Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-16T09:19:14Z",
+        "completed_at": "2026-12-16T09:19:15Z"
+      },
+      {
+        "name": "Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-16T09:19:15Z",
+        "completed_at": "2026-12-16T09:19:17Z"
+      },
+      {
+        "name": "Start monitored services and run resilience cases",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-16T09:19:17Z",
+        "completed_at": "2026-12-16T09:19:58Z"
+      },
+      {
+        "name": "Stop only this Compose project",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-16T09:19:58Z",
+        "completed_at": "2026-12-16T09:19:59Z"
+      },
+      {
+        "name": "Preserve microservice evidence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-16T09:19:59Z",
+        "completed_at": "2026-12-16T09:20:00Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-16T09:20:00Z",
+        "completed_at": "2026-12-16T09:20:01Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-16T09:20:01Z",
+        "completed_at": "2026-12-16T09:20:01Z"
+      }
+    ],
+    "labels": [
+      "ubuntu-24.04"
+    ]
+  }
+]

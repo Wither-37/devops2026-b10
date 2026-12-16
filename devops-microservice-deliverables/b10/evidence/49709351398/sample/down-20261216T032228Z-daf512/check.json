@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "case": "down",
+  "status": "FAILED",
+  "job_id": "job-054e00e5a4c6401fa175940235231a13",
+  "trace_id": "trace-7c7bf70303f2445381a4f7500d5d6259",
+  "attempts": 3,
+  "duration_ms": 1025
+}

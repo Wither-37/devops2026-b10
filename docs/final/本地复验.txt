@@ -1,0 +1,84 @@
+3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]
+. python -X utf8 -B -m unittest discover -s labs/e11e12 -p test_*.py -v
+test_a10_candidate_matches_its_pinned_baseline (test_a10_integration.A10Integration.test_a10_candidate_matches_its_pinned_baseline) ... ok
+test_old_md_reports_have_machine_readable_error (test_a10_integration.A10Integration.test_old_md_reports_have_machine_readable_error) ... ok
+test_restart_preserves_finished_and_rejects_interrupted_job (test_a10_integration.A10Integration.test_restart_preserves_finished_and_rejects_interrupted_job) ... ok
+test_single_object_makefile (test_a10_integration.A10Integration.test_single_object_makefile) ... ok
+test_accept_current_report (test_contract.Contracts.test_accept_current_report) ... ok
+test_api_rejects_repo_outside_data (test_contract.Contracts.test_api_rejects_repo_outside_data) ... ok
+test_artifact_uses_relative_uri_and_content_hash (test_contract.Contracts.test_artifact_uses_relative_uri_and_content_hash) ... ok
+test_changed_artifact_is_rejected (test_contract.Contracts.test_changed_artifact_is_rejected) ... ok
+test_existing_evidence_not_overwritten (test_contract.Contracts.test_existing_evidence_not_overwritten) ... ok
+test_reject_failed_upstream (test_contract.Contracts.test_reject_failed_upstream) ... ok
+test_reject_old_commit (test_contract.Contracts.test_reject_old_commit) ... ok
+test_reject_schema (test_contract.Contracts.test_reject_schema) ... ok
+test_reject_wrong_artifact_kind (test_contract.Contracts.test_reject_wrong_artifact_kind) ... ok
+test_same_key_same_request_same_job (test_contract.Contracts.test_same_key_same_request_same_job) ... ok
+test_macro_style_patch_edits_definition_line (test_contract.StudentE11E12B.test_macro_style_patch_edits_definition_line) ... ok
+test_mixed_style_patch_keeps_macro_reference (test_contract.StudentE11E12B.test_mixed_style_patch_keeps_macro_reference) ... ok
+test_stale_report_stops_repair (test_contract.StudentE11E12B.test_stale_report_stops_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 2.558s
+
+OK
+
+. python -X utf8 -B -m unittest discover -s labs/e13e14/tests -p test_*.py -v
+test_changed_inner_artifact_is_rejected (test_handoff.HandoffTests.test_changed_inner_artifact_is_rejected) ... ok
+test_live_a_report_becomes_b_input_with_provenance (test_handoff.HandoffTests.test_live_a_report_becomes_b_input_with_provenance) ... ok
+test_other_target_is_rejected (test_handoff.HandoffTests.test_other_target_is_rejected) ... ok
+test_changed_transfer_is_rejected (test_report_hash.FixedReportHashTests.test_changed_transfer_is_rejected) ... ok
+test_legacy_fixed_report_without_transfer_hash_still_loads (test_report_hash.FixedReportHashTests.test_legacy_fixed_report_without_transfer_hash_still_loads) ... ok
+test_malformed_digest_is_rejected (test_report_hash.FixedReportHashTests.test_malformed_digest_is_rejected) ... ok
+test_matching_transfer_hash_is_accepted (test_report_hash.FixedReportHashTests.test_matching_transfer_hash_is_accepted) ... ok
+test_non_object_json_is_rejected (test_report_hash.FixedReportHashTests.test_non_object_json_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.050s
+
+OK
+
+services/draft python -X utf8 -B -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.1.1, pluggy-1.6.0
+rootdir: D:\3333333333\devops\project\ai\e1314-final-work\services\draft
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1
+collected 41 items
+
+tests\test_autobuild.py ................                                 [ 39%]
+tests\test_cli.py ....                                                   [ 48%]
+tests\test_e6_workflow.py .............                                  [ 80%]
+tests\test_gate.py ........                                              [100%]
+
+============================= 41 passed in 0.44s ==============================
+
+. python -X utf8 -B devops-e13e14-deliverables/b10/verify.py
+job-024353e20a0e4b50b820715f32cb2090 trace-109f4eaa3631441ea1792a90f240784f
+draft ab7f38f6 SHA256 OK
+full-check d7b80ca4 SHA256 OK
+incremental-check ab7f38f6 SHA256 OK
+repair ab7f38f6 SHA256 OK
+recheck ab7f38f6 SHA256 OK
+--- a/Makefile
++++ b/Makefile
+@@ -4,7 +4,7 @@
+ app: main.o
+ 	$(CC) main.o -o app
+ 
+-main.o: main.c config.h
++main.o: main.c config.h feature.h
+ 	$(CC) $(CFLAGS) -c main.c -o main.o
+ 
+ .PHONY: clean
+
+PASS accepted=true findings=[]
+PASS C5 rejected, original Makefile unchanged 5468f81b01b9bc5f1f4a427d7284a47812b3b5c4f11270a0981c3d18a9ca11da
+
+GitHub Actions 49762486412 / A10
+normal job-bf61e41d DRAFT up=1 SUCCEEDED findings=[]
+down job-1615fe0e DRAFT up=0 FAILED DOWNSTREAM_UNAVAILABLE attempts=3
+recovered job-c75a3d17 DRAFT up=1 SUCCEEDED findings=[]
+PASS A10 normal / DRAFT unavailable / recovered
+

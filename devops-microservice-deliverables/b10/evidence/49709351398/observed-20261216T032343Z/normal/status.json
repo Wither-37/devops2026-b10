@@ -1,0 +1,10 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-8fb79107ac794133b8ba33f5a0002959",
+  "status": "FAILED",
+  "idempotency_key": "400828d677ee45099e89b3bba76424ce",
+  "request_hash": "c58c0f44107189014640b99851d39aa8116c2bd5109558e796e155fb8c557e55",
+  "trace_id": "trace-07487314e04b4451826e79915afec6f0",
+  "error": "draft HTTP 422: {\"status\": \"FAILED\", \"role\": \"draft\", \"error_code\": \"TIMEOUT\", \"error\": \"DRAFT_TIMED_OUT: Docker client command exceeded 600.0s\"}\n",
+  "duration_ms": 609772
+}

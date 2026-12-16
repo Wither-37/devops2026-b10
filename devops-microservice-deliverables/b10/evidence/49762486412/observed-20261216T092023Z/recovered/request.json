@@ -1,0 +1,13 @@
+{
+  "input": {
+    "mode": "e12",
+    "profile": "a10-e3",
+    "repo": "/course/data/real-project",
+    "base": "d7b80ca46543a012b0a4161a87db1164505fcd43",
+    "target": "ab7f38f676d8d63f5c8ce7d51b0bd53cf64cd2cb",
+    "candidate": "/course/data/real-candidate.Dockerfile",
+    "expected_output": "12",
+    "build_timeout": 600
+  },
+  "idempotency_key": "3bcd2d119ec941ba90f165d5c2f277b0"
+}

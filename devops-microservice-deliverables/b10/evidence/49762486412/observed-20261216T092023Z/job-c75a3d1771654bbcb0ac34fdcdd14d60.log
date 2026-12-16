@@ -1,0 +1,18 @@
+buildchecker-1  | 2026-12-16T09:20:57.850017498Z {"role": "buildchecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "status": "SUCCEEDED", "elapsed_ms": 127}
+buildchecker-1  | 2026-12-16T09:20:57.978271769Z {"role": "buildchecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "status": "SUCCEEDED", "elapsed_ms": 127}
+buildchecker-1  | 2026-12-16T09:20:59.252818934Z {"role": "buildchecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "status": "SUCCEEDED", "elapsed_ms": 128}
+api-1           | 2026-12-16T09:20:57.173835376Z 172.18.0.1 - - [16/Dec/2026 09:20:57] "GET /v1/jobs/job-c75a3d1771654bbcb0ac34fdcdd14d60 HTTP/1.1" 200 -
+api-1           | 2026-12-16T09:20:57.188434478Z {"event": "service_call", "role": "draft", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "attempt": 1}
+api-1           | 2026-12-16T09:20:57.722170181Z {"event": "service_call", "role": "buildchecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "attempt": 1}
+api-1           | 2026-12-16T09:20:57.850670064Z {"event": "service_call", "role": "buildchecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "attempt": 1}
+api-1           | 2026-12-16T09:20:57.979333986Z {"event": "service_call", "role": "echecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "attempt": 1}
+api-1           | 2026-12-16T09:20:57.997619435Z {"event": "service_call", "role": "mdfixer", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "attempt": 1}
+api-1           | 2026-12-16T09:20:58.175995793Z 172.18.0.1 - - [16/Dec/2026 09:20:58] "GET /v1/jobs/job-c75a3d1771654bbcb0ac34fdcdd14d60 HTTP/1.1" 200 -
+api-1           | 2026-12-16T09:20:59.123889475Z {"event": "service_call", "role": "buildchecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "attempt": 1}
+api-1           | 2026-12-16T09:20:59.177742088Z 172.18.0.1 - - [16/Dec/2026 09:20:59] "GET /v1/jobs/job-c75a3d1771654bbcb0ac34fdcdd14d60 HTTP/1.1" 200 -
+api-1           | 2026-12-16T09:20:59.264859988Z {"event": "job_finished", "service": "api", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "status": "SUCCEEDED", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "duration_ms": 2094}
+api-1           | 2026-12-16T09:21:00.179759799Z 172.18.0.1 - - [16/Dec/2026 09:21:00] "GET /v1/jobs/job-c75a3d1771654bbcb0ac34fdcdd14d60 HTTP/1.1" 200 -
+api-1           | 2026-12-16T09:21:00.181362247Z 172.18.0.1 - - [16/Dec/2026 09:21:00] "GET /v1/jobs/job-c75a3d1771654bbcb0ac34fdcdd14d60/artifacts HTTP/1.1" 200 -
+mdfixer-1       | 2026-12-16T09:20:59.122899517Z {"role": "mdfixer", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "status": "SUCCEEDED", "elapsed_ms": 1124}
+echecker-1      | 2026-12-16T09:20:57.996813619Z {"role": "echecker", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "status": "SUCCEEDED", "elapsed_ms": 16}
+draft-1         | 2026-12-16T09:20:57.721197010Z {"role": "draft", "job_id": "job-c75a3d1771654bbcb0ac34fdcdd14d60", "trace_id": "trace-a0a9a445db024cfbbbd62a1d4f0599d2", "status": "SUCCEEDED", "elapsed_ms": 532}

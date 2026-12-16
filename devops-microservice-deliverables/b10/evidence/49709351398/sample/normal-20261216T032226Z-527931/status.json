@@ -1,0 +1,13 @@
+{
+  "artifact": {
+    "path": "/v1/jobs/job-a812fc1c8bbd4514af64db9067f9bd9e/report",
+    "sha256": "f977fd00c840276f44eef7027a10ebef5ddeca60d4ba5bdd191ecdb89e148dc2"
+  },
+  "attempts": 1,
+  "duration_ms": 12,
+  "error_code": null,
+  "job_id": "job-a812fc1c8bbd4514af64db9067f9bd9e",
+  "sample": "dependencies",
+  "status": "SUCCEEDED",
+  "trace_id": "trace-35bab5d5ea414867b821759e64694d14"
+}

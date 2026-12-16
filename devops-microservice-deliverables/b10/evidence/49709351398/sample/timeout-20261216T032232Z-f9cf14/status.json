@@ -1,0 +1,9 @@
+{
+  "attempts": 3,
+  "duration_ms": 7010,
+  "error_code": "DOWNSTREAM_TIMEOUT",
+  "job_id": "job-75c98f9277134e0584bd95515f3e2b99",
+  "sample": "slow",
+  "status": "TIMED_OUT",
+  "trace_id": "trace-c71ed4b58bbb481491707b03f066783e"
+}

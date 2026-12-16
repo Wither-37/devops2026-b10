@@ -1,0 +1,11 @@
+--- a/Makefile
++++ b/Makefile
+@@ -4,7 +4,7 @@
+ app: main.o
+ 	$(CC) main.o -o app
+ 
+-main.o: main.c config.h
++main.o: main.c config.h feature.h
+ 	$(CC) $(CFLAGS) -c main.c -o main.o
+ 
+ .PHONY: clean

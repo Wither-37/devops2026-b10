@@ -1,0 +1,26 @@
+{
+  "name": "repair",
+  "commit": "ab7f38f676d8d63f5c8ce7d51b0bd53cf64cd2cb",
+  "job_id": "job-bf61e41d2b3f4d92928c811b201f6411",
+  "trace_id": "trace-9a44e849e9804272b033f82e817ce308",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "patch": "/course/work/e14-jobs/job-bf61e41d2b3f4d92928c811b201f6411/evidence/repair-work/candidate.patch",
+    "sha256": "ee5d7ef153739da33495da5095e28a880e82c36194a1d599e332023250e51fd1",
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "failed_checks": [],
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false
+    }
+  }
+}

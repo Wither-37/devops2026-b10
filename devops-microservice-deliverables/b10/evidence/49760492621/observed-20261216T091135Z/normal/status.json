@@ -1,0 +1,10 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-34309f016ea14db8a6bd2afa5ccd6569",
+  "status": "FAILED",
+  "idempotency_key": "f48c6a30ede748ada7a2105beedab589",
+  "request_hash": "c58c0f44107189014640b99851d39aa8116c2bd5109558e796e155fb8c557e55",
+  "trace_id": "trace-4cd60c94b04742939edf2711a9f2ecb8",
+  "error": "draft HTTP 422: {\"status\": \"FAILED\", \"role\": \"draft\", \"error_code\": \"VALUEERROR\", \"error\": \"DRAFT_FAILED: Baseline did not reproduce missing make; infrastructure errors do not count\"}\n",
+  "duration_ms": 20989
+}
