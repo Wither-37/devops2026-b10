@@ -143,6 +143,9 @@ def configure_document(doc: Document) -> None:
     section.header_distance = Cm(0.7)
     section.footer_distance = Cm(0.7)
 
+    doc.settings.element.find(qn("w:themeFontLang")).set(qn("w:eastAsia"), "zh-CN")
+    doc.styles.element.find("w:docDefaults/w:rPrDefault/w:rPr/w:lang",
+                            doc.styles.element.nsmap).set(qn("w:eastAsia"), "zh-CN")
     normal = doc.styles["Normal"]
     normal.font.name = "Microsoft YaHei"
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
@@ -153,7 +156,12 @@ def configure_document(doc: Document) -> None:
     for name, size, color in (("Title", 26, NAVY), ("Heading 1", 17, BLUE), ("Heading 2", 13, NAVY), ("Heading 3", 11, CYAN)):
         style = doc.styles[name]
         style.font.name = "Microsoft YaHei"
-        style._element.rPr.rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
+        fonts = style._element.rPr.rFonts
+        # Word prioritizes theme bindings over explicit font names.
+        for attr in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+            fonts.attrib.pop(qn("w:" + attr), None)
+        fonts.set(qn("w:eastAsia"), "Microsoft YaHei")
+        style.paragraph_format.line_spacing = 1.0
         style.font.size = Pt(size)
         style.font.color.rgb = DocxRGBColor.from_string(color)
         style.font.bold = True
@@ -178,7 +186,7 @@ def configure_document(doc: Document) -> None:
     add_page_field(section.footer.paragraphs[0])
 
 
-def add_cover(doc: Document) -> None:
+def add_cover(doc: Document, members: list[str]) -> None:
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(60)
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -210,8 +218,8 @@ def add_cover(doc: Document) -> None:
     values = [
         ("课程", "DevOps，2026 年秋季学期"),
         ("小组", "B10，配对组 A10-B10"),
-        ("成员", "苗子轩、韩笑（241250079）、吴雨泽（241250085）、茶子奕"),
-        ("仓库", "git.nju.edu.cn/devops2026/devops2026  /  github.com/Wither-37/devops2026-e7-b10"),
+        ("成员", "\n".join("　　".join(members[i:i + 2]) for i in range(0, len(members), 2))),
+        ("仓库", "git.nju.edu.cn/devops2026/devops2026\ngithub.com/Wither-37/devops2026-e7-b10"),
         ("报告状态", "2026 年 12 月 16 日提交候选，尚未发布 RC"),
     ]
     for row, (key, value) in zip(table.rows, values):
@@ -268,9 +276,9 @@ def build_report() -> Path:
     create_architecture_image(architecture)
     doc = Document()
     configure_document(doc)
-    add_cover(doc)
-
     lines = REPORT_MD.read_text(encoding="utf-8").splitlines()
+    members = next(line for line in lines if line.startswith("**成员：**")).removeprefix("**成员：**").strip()
+    add_cover(doc, members.split("、"))
     start = next(i for i, line in enumerate(lines) if line.strip() == "## 摘要")
     i = start
     while i < len(lines):
